@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tinterz Rolls</title>
+<meta name="description" content="Tinterz film roll tracker: receive, open and empty rolls by scanning.">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tinterz Rolls">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">Tinterz<span>Rolls</span></div>
+    <button id="locbtn" class="loc" data-act="loc-open" type="button">Choose shop</button>
+  </header>
+  <main id="main"></main>
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" data-act="tab" data-v="scan">Scan</button>
+    <button type="button" data-act="tab" data-v="stock">Stock</button>
+    <button type="button" data-act="tab" data-v="cost">Cost</button>
+    <button type="button" data-act="tab" data-v="log">Log</button>
+  </nav>
+</div>
+<div id="sheet" class="sheet" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printroot" aria-hidden="true"></div>
+<input id="cam" type="file" accept="image/*" capture="environment" hidden>
+<script src="vendor/zxing.min.js"></script>
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
