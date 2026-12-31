@@ -862,12 +862,16 @@ document.addEventListener('change', async e => {
   const src = ($('#pricesrc').value || '').trim().slice(0, 60), now = new Date().toISOString();
   try {
     const patch = {}; let miss = 0;
-    for (const r of parseCsv(await file.text())) {
+    const all = parseCsv(await file.text());
+    /* A column headed "Source" says where each price came from; otherwise the list name above is used. */
+    const sc = all.length ? all[0].findIndex(c => c.trim().toLowerCase() === 'source') : -1;
+    for (const r of all) {
       const key = r[0].trim(), code = normCode(key), n = Math.round(parseFloat(String(r[r.length - 1]).replace(/[$,\s]/g, '')) * 100) / 100;
       if (!(n >= 0) || r.length < 2) continue;   /* header or blank */
       const pid = SEED_CODES[code] || (S.codes.get(safeKey(code)) || {}).pid || (BUILTIN.has(key) || S.custom.has(key) ? key : null);
       if (!pid) { miss++; continue; }
-      patch[pid] = src ? { c: n, t: now, s: src } : { c: n, t: now };
+      const rs = (sc >= 0 && sc < r.length - 1 ? r[sc].trim().slice(0, 60) : '') || src;
+      patch[pid] = rs ? { c: n, t: now, s: rs } : { c: n, t: now };
     }
     const k = Object.keys(patch).length;
     if (!k) { toast('No prices found in that file. The first column needs the item number.', true); return; }
