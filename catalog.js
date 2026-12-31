@@ -49,13 +49,66 @@ const TINT_LINES = [
   { line: 'CTX', tier: 'Hybrid', brand: 'Llumar', code: 'CTX', specs: gridSpecs('CTX') },
   { line: 'Air', tier: 'Ceramic', brand: 'Llumar', code: 'AIR', specs: gridSpecs('Air') },
   { line: 'Pinnacle', tier: 'Ceramic', brand: 'Llumar / F-1', code: 'PIPL',
-    specs: { 50: ['40x100', '60x100'], 30: ['40x100', '60x100'], 15: ['40x100', '60x100'], 5: ['40x100', '60x100'] } },
+    specs: { 80: ['40x100'], 50: ['40x100', '60x100', '72x100'], 30: ['40x100', '60x100'], 15: ['32x100', '40x100', '60x100'], 5: ['40x100', '60x100'] } },
   { line: 'Stratos', tier: 'Ceramic Plus', brand: 'Llumar', code: '',
     specs: { 70: ['36x100', '60x50'], 50: ['40x100', '60x50'], 30: ['40x100', '60x50'], 15: ['40x100', '60x50'] } },
 ];
 
 /* PPF seen on the shelf. Clear and matte SunTek need a size typed the first time they are received. */
 const PPF_SEEN = [
+  /* From Eastman invoices, Oct to Dec 2026 */
+  { cat: 'ppf-clear', brand: 'SunTek', line: 'Reaction CAP Clear', size: '60x50' },
+  { cat: 'ppf-clear', brand: 'SunTek', line: 'Reaction CAP Clear', size: '72x50' },
+  { cat: 'ppf-clear', brand: 'SunTek', line: 'Reaction Clear', size: '60x50' },
+  { cat: 'ppf-matte', brand: 'SunTek', line: 'Ultra CAP Matte', size: '60x50' },
+  { cat: 'ppf-color', brand: 'SunTek', line: 'Altered Black CAP', size: '60x50' },
+  { cat: 'other', brand: 'Llumar', line: 'DR 05 Dual Reflective', size: '48x100' },
+  /* Ultrafit proforma invoices, 2025 to May 2026 */
+  { cat: 'ppf-color', brand: 'Ultrafit', line: 'XP Black', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Ultrafit', line: 'XP Black Carbon', size: '60x20' },
+  { cat: 'ppf-color', brand: 'Ultrafit', line: 'XP Aurora Forest', size: '60x59' },
+  { cat: 'ppf-color', brand: 'Ultrafit', line: 'XP Aurora Silver', size: '60x59' },
+  { cat: 'ppf-clear', brand: 'Ultrafit', line: 'WinCrest EVO', size: '48x50' },
+  /* Pure order history, 2024 to Sep 2026 */
+  { cat: 'ppf-color', brand: 'Pure', line: 'Cement Grey (PUR-131)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Crayon Grey (PUR-129)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Dubai Gray (PUR-134)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Frozen White (PUR-166)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Galaxy Black (PUR-149)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Gloss Snow White (PUR-143)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Hulk Green (PUR-112)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Liquid Sapphire (PUR-178)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Love Pink (PUR-155)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Matcha Green (PUR-109)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Metallic Forest Green (PUR-113)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Metallic Gold Rose (PUR-128)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Metallic Magenta (PUR-156)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Miami Blue (PUR-103)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Mystic Green (PUR-111)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Obsidian Green (PUR-117)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Obsidian Purple (PUR-120)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Obsidian Red (PUR-123)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Pacific Green (PUR-114)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Pearl Opal (PUR-124)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Periwinkle (PUR-118)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Platinum (PUR-137)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Powder Blue (PUR-101)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Prism Black (PUR-148)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Purple Rain (PUR-167)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Redhood (PUR-122)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Satin Ashen Gray (PUR-176)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Satin Balloon White (PUR-171)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Satin Bullet (PUR-140)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Satin Dark Gray (PUR-162)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Satin Forest Green (PUR-173)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Satin Liquid Tungsten Steel (PUR-175)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Satin Military Green (PUR-174)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Satin Snow White (PUR-144)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Stone Silver (PUR-130)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Tanz Blue (PUR-107)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Teal Topaz (PUR-152)', size: '60x50' },
+  { cat: 'ppf-color', brand: 'Pure', line: 'Unicorns Blood (PUR-168)', size: '60x50' },
+  /* From box label photos */
   { cat: 'ppf-matte', brand: 'SunTek', line: 'Ultra CAP Matte', size: '72x50' },
   { cat: 'ppf-color', brand: 'Ultrafit', line: 'XP Black Matte', size: '60x50' },
   { cat: 'ppf-color', brand: 'UPPF', line: 'Cobia Iceflash (CL8005)', size: '60x50' },
@@ -68,11 +121,11 @@ const PPF_SEEN = [
 
 const DEFAULT_BRANDS = {
   other: ['Llumar'],
-  'ppf-clear': ['SunTek'],
+  'ppf-clear': ['SunTek', 'Ultrafit'],
   'ppf-matte': ['SunTek'],
-  'ppf-color': ['Ultrafit', 'UPPF', 'Terminax', 'GSWF Defender', 'Autobahn'],
+  'ppf-color': ['Ultrafit', 'UPPF', 'Pure', 'Terminax', 'GSWF Defender', 'SunTek', 'Autobahn'],
 };
-const DEFAULT_LINES = { 'ppf-clear': { SunTek: ['Clear'] }, 'ppf-matte': { SunTek: ['Ultra CAP Matte'] } };
+const DEFAULT_LINES = {};
 
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const pidOf = p => p.cat === 'tint'
@@ -100,6 +153,16 @@ for (const q of PPF_SEEN) {
 const SEED_CODES = {
   '50157157': pidOf({ cat: 'tint', line: 'Pinnacle', shade: 5, size: '40x100' }),
   '50240212': pidOf({ cat: 'ppf-matte', brand: 'SunTek', line: 'Ultra CAP Matte', size: '72x50' }),
+  '50157160': pidOf({ cat: 'tint', line: 'Pinnacle', shade: 15, size: '40x100' }),
+  '50157163': pidOf({ cat: 'tint', line: 'Pinnacle', shade: 30, size: '40x100' }),
+  '50157187': pidOf({ cat: 'tint', line: 'Pinnacle', shade: 50, size: '40x100' }),
+  '50157186': pidOf({ cat: 'tint', line: 'Pinnacle', shade: 50, size: '60x100' }),
+  '50198632': pidOf({ cat: 'ppf-matte', brand: 'SunTek', line: 'Ultra CAP Matte', size: '60x50' }),
+  '50230005': pidOf({ cat: 'ppf-clear', brand: 'SunTek', line: 'Reaction CAP Clear', size: '60x50' }),
+  '50260307': pidOf({ cat: 'ppf-clear', brand: 'SunTek', line: 'Reaction CAP Clear', size: '72x50' }),
+  '50229397': pidOf({ cat: 'ppf-clear', brand: 'SunTek', line: 'Reaction Clear', size: '60x50' }),
+  '50220958': pidOf({ cat: 'ppf-color', brand: 'SunTek', line: 'Altered Black CAP', size: '60x50' }),
+  '50215033': pidOf({ cat: 'other', brand: 'Llumar', line: 'DR 05 Dual Reflective', size: '48x100' }),
 };
 const DEFAULT_PRICES = {}; /* empty on purpose: import a list on the Cost tab */
 for (const [line, G] of Object.entries(LLUMAR_GRID)) {
