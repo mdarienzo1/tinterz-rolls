@@ -120,7 +120,8 @@ function render() {
   if (S.tab === 'cost' && !isMgr()) S.tab = 'scan';
   const ct = $('.tabs [data-v="cost"]'); if (ct) ct.hidden = !isMgr();
   $('.tabs').classList.toggle('three', !isMgr());
-  if (S.slow) h += '<div class="banner warn">Cannot reach the shared data yet. What you see may be out of date.</div>';
+  if (S.err === 'permission-denied') h += '<div class="banner bad">This login is not allowed to open the inventory. The owner needs to add this email to the database rules in Firebase.</div>';
+  else if (S.slow) h += `<div class="banner warn">No connection to the shared data right now. What you see may be out of date, and changes are sent when it comes back.${S.err ? ' (' + esc(S.err) + ')' : ''}</div>`;
   h += S.tab === 'scan' ? homeHTML() : S.tab === 'stock' ? stockHTML() : S.tab === 'cost' ? costHTML() : logHTML();
   $('#main').innerHTML = h;
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === S.tab));
@@ -905,10 +906,12 @@ document.addEventListener('change', async e => {
 let unsubs = [];
 function subscribe() {
   const timer = setTimeout(() => { S.slow = true; scheduleRender(); }, 10000);
-  const live = snap => { if (!snap.metadata.fromCache) { clearTimeout(timer); if (S.slow) { S.slow = false; scheduleRender(); } } };
-  const fail = () => { S.slow = true; scheduleRender(); };
+  /* fromCache turns false once the server has answered. That change is only reported with includeMetadataChanges. */
+  const live = snap => { if (!snap.metadata.fromCache) { clearTimeout(timer); if (S.slow && !S.err) { S.slow = false; scheduleRender(); } } };
+  const fail = err => { S.slow = true; S.err = (err && err.code) || 'error'; scheduleRender(); };
+  S.err = '';
   unsubs = [
-    db.collection('rolls').onSnapshot(snap => { S.rolls = new Map(snap.docs.map(d => [d.id, d.data()])); S.ready.rolls = true; live(snap); scheduleRender(); }, fail),
+    db.collection('rolls').onSnapshot({ includeMetadataChanges: true }, snap => { S.rolls = new Map(snap.docs.map(d => [d.id, d.data()])); S.ready.rolls = true; live(snap); scheduleRender(); }, fail),
     db.collection('products').onSnapshot(snap => { S.custom = new Map(snap.docs.map(d => [d.id, { ...d.data(), id: d.id }])); scheduleRender(); }, fail),
     db.collection('barcodes').onSnapshot(snap => { S.codes = new Map(snap.docs.map(d => [d.id, d.data()])); }, fail),
     db.collection('users').onSnapshot(snap => { S.names = Object.fromEntries(snap.docs.map(d => [d.id, d.data().name || 'Someone'])); scheduleRender(); }, fail),
